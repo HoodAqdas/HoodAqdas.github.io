@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hood Aqdas</title>
+<meta name="claude:search" content="Personal portfolio of a data engineer, styled as a black and green terminal. Visitors read selected work, experience and stack, type commands into a working prompt, see a GitHub contribution grid, browse his interests and email him with one button. Also called a developer portfolio, resume site or CLI-style homepage.">
+<meta name="description" content="Hood Aqdas, Lead Data Engineer in Munich. Data platforms on AWS: device-to-cloud ingestion, lakehouse on Apache Iceberg, pipelines, observability.">
+<meta property="og:title" content="Hood Aqdas, Lead Data Engineer">
+<meta property="og:description" content="Data platforms on AWS: device-to-cloud ingestion, Iceberg lakehouse, pipelines and observability. Munich, Germany.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0c0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0c0a'/%3E%3Ctext x='4' y='22' font-family='monospace' font-size='16' fill='%235fd38a'%3E%3E_%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hood Aqdas","jobTitle":"Lead Data Engineer","address":{"@type":"PostalAddress","addressLocality":"Munich","addressCountry":"DE"},"email":"mailto:hoodaqdas@hotmail.com","sameAs":["https://github.com/HoodAqdas","https://www.linkedin.com/in/hood-aqdas/"]}</script>
+<style>
+/* VOICE  work, plain and specific; a terminal session, not a poster
+   IDEA   a shell you can actually use: sections are commands, nav is a tmux status line
+   PICTURE the pipeline he built, drawn as boxes and arrows with one packet moving through it
+   COLOUR near-black ground, grey-green ink, one phosphor green, nothing else
+   TYPE   IBM Plex Mono throughout, four sizes
+   LAYOUT one 860px column; status bar fixed at the bottom; stacks cleanly on phones */
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-latin-600.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0a0c0a;--ink:#d2ddd3;--dim:#86978a;--g:#5fd38a;--g2:#b4f1c6;--line:#1d271f;--sel:#163a24}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip;padding-bottom:64px}
+::selection{background:var(--sel);color:var(--g2)}
+a{color:var(--g);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--g2)}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+.ps{color:var(--g)}
+.dim{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;gap:12px;padding:14px max(4vw,16px);color:var(--dim);font-size:14px;border-bottom:1px solid var(--line)}
+.hero{padding:40px 0 8px}
+.cmd{margin:0 0 14px;font-size:16px;font-weight:400}
+.cmd .c{color:var(--ink)}
+.caret{display:inline-block;width:.6em;height:1.1em;background:var(--g);vertical-align:-.18em;margin-left:2px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:600;color:var(--g2)}
+.role{margin:0 0 18px;color:var(--ink);font-size:18px}
+.lede{max-width:66ch;margin:0 0 22px}
+.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--g);color:var(--g);text-decoration:none;font:inherit;background:none;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:var(--g);color:var(--bg)}
+.btn.main{background:var(--g);color:var(--bg);font-weight:600}
+.btn.main:hover{background:var(--g2);border-color:var(--g2)}
+.mail{color:var(--dim);font-size:14px;display:inline-flex;gap:8px;align-items:center}
+.link{background:none;border:0;color:var(--g);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:44px}
+dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 24px;margin:0 0 8px;font-size:15px}
+dl.facts dt{color:var(--dim)}
+dl.facts dd{margin:0}
+@media(max-width:520px){dl.facts{grid-template-columns:minmax(0,1fr);gap:0}dl.facts dd{margin-bottom:8px}}
+</style>
+<div class="top"><span>hood@munich: ~</span><span id="clock" aria-live="off">Munich</span></div>
+<main>
+<section class="hero" aria-label="Introduction">
+<p class="cmd"><span class="ps">~$ </span><span class="c" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
+<h1>Hood Aqdas</h1>
+<p class="role">Lead Data Engineer in Munich, Germany</p>
+<p class="lede">I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
+<div class="acts">
+<a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
+<a class="btn" href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
+<a class="btn" href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
+<span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
+</div>
+<dl class="facts">
+<dt>experience</dt><dd>6+ years in data engineering, mostly on AWS</dd>
+<dt>now</dt><dd>Lead Data Engineer at Omegga, first data hire</dd>
+<dt>before</dt><dd>Managed engineers at Proppy and helped grow the team from 5 to 25</dd>
+<dt>certified</dt><dd>AWS Certified Solutions Architect (2024 to 2027)</dd>
+</dl>
+</section>
+
+<style>
+.gh{overflow-x:auto;padding-bottom:6px}
+.months,.grid{display:grid;grid-auto-flow:column;grid-auto-columns:12px;gap:3px}
+.months{grid-auto-flow:column;font-size:11px;color:var(--dim);height:16px;margin-bottom:4px}
+.months span{white-space:nowrap;overflow:visible}
+.grid{grid-template-rows:repeat(7,12px)}
+.cell{width:12px;height:12px;background:#141a15}
+.l1{background:#1c4a2b}.l2{background:#2a7a45}.l3{background:#3daf63}.l4{background:#7ae6a0}
+.ghmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:14px;color:var(--dim);margin:10px 0 0}
+.legend{display:inline-flex;gap:3px;align-items:center}
+.legend i{width:12px;height:12px;display:inline-block}
+#ghnote{font-size:14px;color:var(--dim);margin:0 0 12px}
+</style>
+<section class="sec ghsec" id="github" aria-label="GitHub activity">
+<h2 class="h"><span class="ps">~$ </span>gh contributions HoodAqdas</h2>
+<p id="ghnote">Loading the last year from GitHub&hellip;</p>
+<div class="gh" id="ghwrap">
+<div class="months" id="months"></div>
+<div class="grid" id="grid" role="img" aria-label="GitHub contribution calendar for the last year"></div>
+</div>
+<div class="ghmeta"><a href="https://github.com/HoodAqdas" rel="noopener">github.com/HoodAqdas</a><span class="legend">less <i class="cell"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i> more</span></div>
+<p class="dim" style="font-size:14px;margin:12px 0 0">Most of my work lives in Omegga's private repositories, so the public graph shows only part of it.</p>
+</section>
+
+
+<style>
+.term{margin:26px 0 0;border:1px solid var(--line);padding:14px 16px 6px}
+.term h2{font-size:14px;font-weight:400;color:var(--dim);margin:0 0 8px}
+#out{font-size:14px;max-height:260px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .q{color:var(--ink)}
+#out .r{color:var(--dim);margin:0 0 8px}
+#out .r a{color:var(--g)}
+.line{display:flex;align-items:center;gap:8px;font-size:15px}
+.line label{color:var(--g);flex:none}
+#cli{flex:1;background:transparent;border:0;color:var(--g2);font:inherit;font-size:16px;padding:10px 0;caret-color:var(--g);outline:none}
+.line:focus-within{box-shadow:0 1px 0 var(--g)}
+.hints{font-size:13px;color:var(--dim);margin:6px 0 8px}
+.hints button{background:none;border:0;color:var(--g);font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 2px}
+</style>
+<section class="term" aria-label="Interactive terminal">
+<h2>Try the shell: type a command, or press / to focus it</h2>
+<div id="out" aria-live="polite"></div>
+<form class="line" id="cliform" autocomplete="off">
+<label for="cli">hood@munich:~$</label>
+<input id="cli" name="cli" spellcheck="false" autocapitalize="off" aria-describedby="hints">
+</form>
+<p class="hints" id="hints">try <button type="button" data-run="help">help</button> <button type="button" data-run="work">work</button> <button type="button" data-run="stack">stack</button> <button type="button" data-run="contact">contact</button>, tab completes, arrow keys recall</p>
+</section>
+
+<style>
+section.sec{padding:56px 0 8px}
+section.ghsec{padding-top:40px}
+h2.h{font-size:clamp(22px,3.4vw,28px);line-height:1.15;letter-spacing:-.01em;font-weight:500;margin:0 0 26px;color:var(--ink)}
+h2.h .ps{font-weight:400}
+.proj{padding:0 0 30px;margin:0 0 30px;border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:0;margin-bottom:0}
+.proj h3{font-size:19px;font-weight:600;color:var(--g2);margin:0 0 8px;line-height:1.3}
+.proj p{margin:0 0 10px;max-width:70ch}
+.proj ul{margin:0 0 12px;padding:0;list-style:none;max-width:70ch}
+.proj li{padding-left:1.4em;text-indent:-1.4em;margin:0 0 4px}
+.proj li::before{content:"- ";color:var(--g)}
+.kv{font-size:14px;margin:0 0 2px;display:grid;grid-template-columns:7ch minmax(0,1fr);gap:12px}
+.kv span:first-child{color:var(--dim)}
+.res{color:var(--g)}
+</style>
+<section class="sec" id="work" aria-label="Selected work">
+<h2 class="h"><span class="ps">~$ </span>cat work.md</h2>
+
+<article class="proj">
+<h3>Omegga's data platform, from zero</h3>
+<p>Omegga runs its system as a service on machines in customers' hatcheries. When I joined there was no data engineering, only files piling up on devices and in S3.</p>
+<ul>
+<li>Set up the cloud foundation: Terraform and Terragrunt modules for Prod, Dev and Staging, GitHub CI/CD with gated approvals.</li>
+<li>Built the ETL/ELT pipelines and their orchestration on Step Functions, Glue, Lambda, ECS Fargate and SQS, mixing event-driven and batch runs.</li>
+</ul>
+<style>
+.pipe{margin:18px 0 16px;padding:0}
+.pipe h4{font-size:15px;font-weight:500;color:var(--ink);margin:0 0 12px}
+.flow{display:flex;align-items:stretch;flex-wrap:nowrap;gap:0;padding:4px 0 10px}
+.node{flex:1 1 0;border:1px solid var(--line);padding:8px 9px;font-size:12px;line-height:1.35;color:var(--dim);transition:border-color .3s,color .3s}
+.node b{display:block;color:var(--ink);font-weight:500;font-size:14px}
+.node.on{border-color:var(--g);color:var(--g2)}
+.node.on b{color:var(--g2)}
+.arr{flex:0 0 18px;min-width:18px;height:1px;align-self:center;background:var(--line);position:relative;margin:0 4px}
+.arr i{position:absolute;top:-3px;left:0;width:7px;height:7px;background:var(--g);opacity:0}
+.arr.go i{animation:pk .7s linear forwards}
+@keyframes pk{0%{left:0;opacity:1}100%{left:calc(100% - 7px);opacity:1}}
+.pipe p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+@media(max-width:640px){.flow{flex-direction:column;align-items:stretch;overflow:visible}.node{flex:none}.arr{flex:none;height:18px;width:1px;margin:2px 0 2px 18px;min-width:0}.arr i{left:-3px;top:0}.arr.go i{animation:pkv .7s linear forwards}@keyframes pkv{0%{top:0;opacity:1}100%{top:calc(100% - 7px);opacity:1}}}
+</style>
+<figure class="pipe" aria-labelledby="pipeh">
+<h4 id="pipeh">How a measurement travels from an incubator to a SQL query</h4>
+<div class="flow" id="flow">
+<div class="node"><b>incubator</b>spectra, HDF5</div><div class="arr"><i></i></div>
+<div class="node"><b>IoT Core</b>MQTT, Greengrass</div><div class="arr"><i></i></div>
+<div class="node"><b>S3 + SQS</b>raw landing</div><div class="arr"><i></i></div>
+<div class="node"><b>Step Functions</b>Lambda, Glue, ECS</div><div class="arr"><i></i></div>
+<div class="node"><b>Iceberg</b>Glue Catalog</div><div class="arr"><i></i></div>
+<div class="node"><b>Athena</b>SQL, Grafana, ML</div>
+</div>
+<p>Simplified view of the platform I designed. Each box lights up as a packet moves through it.</p>
+</figure>
+<p class="kv"><span>result</span><span class="res">Millions of measurements processed; about 80% less manual work from ingestion to reporting.</span></p>
+<p class="kv"><span>stack</span><span>Python, SQL, AWS, Terraform, Docker</span></p>
+</article>
+
+<article class="proj">
+<h3>Lakehouse on Apache Iceberg</h3>
+<p>Each production batch produces millions of HDF5 spectral files in deep S3 folders. Querying them meant one-off scripts.</p>
+<ul>
+<li>Wrote the migration proposal and designed it: SQS-triggered ingest, Medallion layers, schema evolution and time travel, partitioning by batch, shared axes moved into reference tables.</li>
+<li>Raw files move to Glacier after ingest; everything is queryable in Athena (Trino) through the Glue Data Catalog.</li>
+</ul>
+<p class="kv"><span>stack</span><span>Iceberg, Glue Catalog, Athena, Step Functions</span></p>
+</article>
+
+<article class="proj">
+<h3>Device-to-cloud ingestion and observability</h3>
+<p>Measurements are worthless if a machine drops them during a network outage, and nobody notices.</p>
+<ul>
+<li>Built ingestion from devices at customer sites on AWS IoT Core (MQTT) and Greengrass V2 with guaranteed delivery, plus Kafka for real-time telemetry.</li>
+<li>Added observability across cloud and devices: device metrics into Prometheus (AMP) via SigV4 remote write, Grafana dashboards over Athena and AMP, CloudWatch alarms.</li>
+</ul>
+<p class="kv"><span>stack</span><span>IoT Core, Greengrass V2, Kafka, Prometheus, Grafana</span></p>
+</article>
+
+<article class="proj">
+<h3>Self-service reprocessing and data bug hunting</h3>
+<p>Data fixes used to be one-off jobs nobody could trace afterwards.</p>
+<ul>
+<li>Built a reprocessing service on Step Functions Distributed Map with a pluggable registry of fixes and a CLI, so any engineer can run a traceable backfill.</li>
+<li>Traced user-reported bugs to their source: race conditions between concurrent Glue runs, Parquet timestamp corruption, timezone bugs, duplicate rows from incremental appends.</li>
+</ul>
+<p class="kv"><span>stack</span><span>Step Functions, Lambda, Python CLI, Glue</span></p>
+</article>
+</section>
+
+<style>
+.xp{display:grid;grid-template-columns:15ch minmax(0,1fr);gap:4px 20px;margin:0 0 22px}
+.xp .when{color:var(--dim);font-size:14px;padding-top:2px;white-space:nowrap}
+.xp h3{font-size:17px;font-weight:600;margin:0;line-height:1.4}
+.xp p{margin:2px 0 0;max-width:66ch;font-size:15px}
+.xp .where{color:var(--dim);font-weight:400}
+@media(max-width:600px){.xp{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="sec" id="experience" aria-label="Experience">
+<h2 class="h"><span class="ps">~$ </span>cat experience.log</h2>
+<div class="xp"><span class="when">2021-09 &ndash; now</span><div><h3>Lead Data Engineer, <a href="https://www.omegga.de" rel="noopener">Omegga</a> <span class="where">Munich</span></h3><p>First data engineer. Own the data platform end to end, write the architecture proposals, mentor engineers and data scientists, and work daily with ML, product, software and operations.</p></div></div>
+<div class="xp"><span class="when">2021-05 &ndash; 2024-08</span><div><h3>Data/AI Engineer, Proppy <span class="where">Brussels</span></h3><p>Managed a team of engineers and helped scale it from 5 to 25. Built Airflow pipelines on S3, Glue and Redshift, and put ML models into production as FastAPI services on GCP Cloud Run.</p></div></div>
+<div class="xp"><span class="when">2021-01 &ndash; 2021-05</span><div><h3>Data Engineer, <a href="https://www.curemd.com" rel="noopener">CureMD</a> <span class="where">Lahore</span></h3><p>MSSQL pipelines for a healthcare software product; Power BI and Tableau dashboards for teams across the company.</p></div></div>
+<div class="xp"><span class="when">2020-01 &ndash; 2021-01</span><div><h3>Research Assistant (ML), <a href="https://www.xavor.com" rel="noopener">Xavor</a> <span class="where">Lahore</span></h3><p>Led a team of 4 building activity recognition from sound and thermal sensors on a Raspberry Pi; it shipped in Xavor's robotics product.</p></div></div>
+<div class="xp"><span class="when">2017 &ndash; 2021</span><div><h3>BS Computer Science, <a href="https://lhr.nu.edu.pk" rel="noopener">FAST NUCES</a> <span class="where">Lahore</span></h3></div></div>
+</section>
+
+<style>
+.st{display:grid;grid-template-columns:16ch minmax(0,1fr);gap:6px 20px;margin:0;font-size:15px}
+.st dt{color:var(--dim)}
+.st dd{margin:0 0 10px}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr);gap:0}.st dd{margin-bottom:14px}}
+</style>
+<section class="sec" id="stack" aria-label="Stack">
+<h2 class="h"><span class="ps">~$ </span>stack --by-use</h2>
+<dl class="st">
+<dt>every day</dt><dd>Python, SQL, AWS (Step Functions, Glue, Lambda, ECS, S3, SQS, IoT Core, Greengrass), Terraform and Terragrunt, Apache Iceberg, Athena (Trino), PostgreSQL / Aurora, Grafana and Prometheus, Docker, GitHub CI/CD, Claude Code</dd>
+<dt>also used</dt><dd>Airflow, Dagster, dbt, Spark, Dask, Kafka, Kubernetes, Redshift, BigQuery, Snowflake, FastAPI, GCP Cloud Run, Tableau, Power BI, PyTorch</dd>
+<dt>speak</dt><dd>English, Urdu, Punjabi, German (A2)</dd>
+</dl>
+</section>
+
+
+<section class="sec" id="interests" aria-label="Interests">
+<h2 class="h"><span class="ps">~$ </span>cat interests.txt</h2>
+<dl class="st">
+<dt>interested in</dt><dd>Robotics and aerospace</dd>
+<dt>love</dt><dd>Aviation</dd>
+<dt>keep up with</dt><dd>Geopolitics</dd>
+<dt>keen on</dt><dd>Architecture and history</dd>
+<dt>follow</dt><dd>Cricket, Formula 1 and football</dd>
+</dl>
+</section>
+
+<style>
+.contact{padding:56px 0 24px}
+.contact p{max-width:60ch;margin:0 0 20px}
+footer{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 8px;color:var(--dim);font-size:13px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+</style>
+<section class="contact sec" id="contact" aria-label="Contact">
+<h2 class="h"><span class="ps">~$ </span>contact</h2>
+<p>Email is the fastest way to reach me. I am based in Munich, on Central European Time.</p>
+<div class="acts">
+<a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
+<span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
+<a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
+<a href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
+</div>
+</section>
+</main>
+<footer><span>Hood Aqdas, Munich</span><span><a href="https://github.com/HoodAqdas" rel="noopener">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a></span></footer>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:stretch;justify-content:space-between;background:#0e130f;border-top:1px solid var(--line);font-size:14px;z-index:5}
+.bar nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar a{display:flex;align-items:center;padding:0 12px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.bar a:hover{color:var(--g2)}
+.bar a.on{background:var(--g);color:var(--bg)}
+.bar .name{color:var(--g);padding:0 14px;display:flex;align-items:center;flex:none}
+.bar .right{display:flex;flex:none}
+.bar .right a{color:var(--g)}
+.bar .clk{display:flex;align-items:center;padding:0 14px;color:var(--dim)}
+@media(max-width:700px){.bar .clk,.bar .name{display:none}.bar a{padding:0 9px}}
+</style>
+<div class="bar" role="navigation" aria-label="Sections">
+<span class="name">[hood]</span>
+<nav id="tabs"><a href="#github">github</a><a href="#work">work</a><a href="#experience">experience</a><a href="#stack">stack</a><a href="#interests">interests</a><a href="#contact">contact</a></nav>
+<div class="right"><a href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">email</a><span class="clk" id="clk2"></span></div>
+</div>
+
+<script>
+{
+const EMAIL = "hoodaqdas@hotmail.com";
+const GH = "HoodAqdas";
+
+/* clock, Munich time */
+const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
+const tick = () => { const t = "Munich " + fmt.format(new Date()); document.getElementById("clock").textContent = t; document.getElementById("clk2").textContent = t; };
+tick(); setInterval(tick, 20000);
+
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* type the first command once */
+const typed = document.getElementById("typed");
+if (!still) {
+  const word = typed.textContent; typed.textContent = ""; let i = 0;
+  const step = () => { typed.textContent = word.slice(0, ++i); if (i < word.length) setTimeout(step, 90); };
+  setTimeout(step, 300);
+}
+
+/* pipeline: light each node in turn, send a packet along each arrow */
+const flow = document.getElementById("flow");
+const nodes = [...flow.querySelectorAll(".node")];
+const arrs = [...flow.querySelectorAll(".arr")];
+let k = 0;
+const run = () => {
+  nodes.forEach((n, i) => n.classList.toggle("on", i === k));
+  arrs.forEach(a => a.classList.remove("go"));
+  if (k < arrs.length) { void arrs[k].offsetWidth; arrs[k].classList.add("go"); }
+  k = (k + 1) % (nodes.length + 1);
+};
+if (still) nodes[nodes.length - 1].classList.add("on"); else { run(); setInterval(run, 900); }
+
+/* copy email */
+document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(EMAIL); b.textContent = "copied"; }
+  catch (e) { b.textContent = "select it"; }
+  setTimeout(() => { b.textContent = "copy"; }, 1800);
+}));
+
+/* status bar: mark the section on screen */
+const tabs = [...document.querySelectorAll("#tabs a")];
+const secObs = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) tabs.forEach(t => t.classList.toggle("on", t.getAttribute("href") === "#" + e.target.id)); });
+}, { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section.sec").forEach(s => secObs.observe(s));
+
+/* the shell */
+const out = document.getElementById("out");
+const cli = document.getElementById("cli");
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: still ? "auto" : "smooth" }); };
+const mail = `<a href="mailto:${EMAIL}?subject=Hello%20Hood">${EMAIL}</a>`;
+const C = {
+  help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
+  whoami: () => "Hood Aqdas. Lead Data Engineer in Munich.\n6+ years building data platforms, mostly on AWS. First data engineer at Omegga.",
+  work: () => { go("work"); return "Opened work.md: platform from zero (with the pipeline diagram), Iceberg lakehouse, device ingestion, reprocessing."; },
+  experience: () => { go("experience"); return "Omegga 2021-now, Proppy 2021-2024, CureMD 2021, Xavor 2020."; },
+  stack: () => { go("stack"); return "Daily: Python, SQL, AWS, Terraform, Iceberg, Athena, Grafana."; },
+  github: () => { go("github"); return `<a href="https://github.com/${GH}" rel="noopener">github.com/${GH}</a>`; },
+  interests: () => { go("interests"); return "Robotics, aerospace, aviation, geopolitics, history, architecture.\nWatching: cricket, F1, football."; },
+  linkedin: () => '<a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">linkedin.com/in/hood-aqdas</a>',
+  contact: () => { go("contact"); return "Email " + mail + "\nor find me on LinkedIn."; },
+  email: () => "Write to " + mail,
+  ls: () => "contributions  work.md  experience.log  stack.txt  interests.txt  contact",
+  date: () => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", dateStyle: "full", timeStyle: "short" }).format(new Date()) + " (Munich)",
+  pwd: () => "/home/hood",
+  cv: () => { go("experience"); return "The full CV is available on request: " + mail; },
+  "sudo hire hood": () => "Permission granted. Next step: " + mail,
+  clear: () => { out.innerHTML = ""; return null; }
+};
+const alias = { about: "whoami", projects: "work", skills: "stack", "cat work.md": "work", "cat experience.log": "experience", "cat stack.txt": "stack", "cat interests.txt": "interests", hobbies: "interests", mail: "email", hire: "sudo hire hood" };
+const names = Object.keys(C);
+const hist = []; let hi = 0;
+const exec = raw => {
+  const cmd = raw.trim().replace(/\s+/g, " ");
+  if (!cmd) return;
+  hist.push(cmd); hi = hist.length;
+  const key = C[cmd.toLowerCase()] ? cmd.toLowerCase() : alias[cmd.toLowerCase()];
+  const res = key ? C[key]() : `command not found: ${esc(cmd)}\ntype help to see what works`;
+  if (res === null) return;
+  const q = document.createElement("div"); q.className = "q"; q.textContent = "~$ " + cmd;
+  const r = document.createElement("div"); r.className = "r"; r.innerHTML = res;
+  out.append(q, r); out.scrollTop = out.scrollHeight;
+};
+document.getElementById("cliform").addEventListener("submit", e => { e.preventDefault(); exec(cli.value); cli.value = ""; });
+cli.addEventListener("keydown", e => {
+  if (e.key === "ArrowUp" && hist.length) { e.preventDefault(); hi = Math.max(0, hi - 1); cli.value = hist[hi]; }
+  else if (e.key === "ArrowDown" && hist.length) { e.preventDefault(); hi = Math.min(hist.length, hi + 1); cli.value = hist[hi] || ""; }
+  else if (e.key === "Tab" && cli.value) { const m = names.filter(n => n.startsWith(cli.value.toLowerCase())); if (m.length) { e.preventDefault(); if (m.length === 1) cli.value = m[0]; else { const q = document.createElement("div"); q.className = "r"; q.textContent = m.join("  "); out.append(q); out.scrollTop = out.scrollHeight; } } }
+});
+document.querySelectorAll("[data-run]").forEach(b => b.addEventListener("click", () => exec(b.dataset.run)));
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== cli && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); cli.focus({ preventScroll: false }); }
+});
+exec("help");
+
+/* GitHub contribution calendar (live from a public API) */
+const note = document.getElementById("ghnote");
+const grid = document.getElementById("grid");
+const months = document.getElementById("months");
+const draw = days => {
+  const lead = new Date(days[0].date + "T00:00:00").getDay();
+  const cells = Array(lead).fill(null).concat(days);
+  const cols = Math.ceil(cells.length / 7);
+  grid.innerHTML = cells.map(d => d ? `<i class="cell${d.level ? " l" + Math.min(4, d.level) : ""}" title="${esc(String(d.count))} on ${esc(d.date)}"></i>` : '<i></i>').join("");
+  const mname = new Intl.DateTimeFormat("en-GB", { month: "short" });
+  let last = -1, labels = [];
+  for (let c = 0; c < cols; c++) {
+    const d = cells[c * 7] || cells[c * 7 + 6];
+    const m = d ? new Date(d.date + "T00:00:00").getMonth() : last;
+    labels.push(m !== last && c < cols - 2 ? `<span>${mname.format(new Date(2000, m, 1))}</span>` : "<span></span>");
+    last = m;
+  }
+  months.innerHTML = labels.join("");
+  const wrap = document.getElementById("ghwrap"); wrap.scrollLeft = wrap.scrollWidth;
+};
+const empty = () => {
+  const days = []; const t = new Date();
+  for (let i = 364; i >= 0; i--) { const d = new Date(t.getFullYear(), t.getMonth(), t.getDate() - i); days.push({ date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, count: 0, level: 0 }); }
+  return days;
+};
+draw(empty());
+fetch(`https://github-contributions-api.jogruber.de/v4/${GH}?y=last`)
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(j => {
+    const days = (j.contributions || []).filter(d => d && d.date);
+    if (!days.length) throw new Error("empty");
+    draw(days);
+    const total = j.total && (j.total.lastYear ?? Object.values(j.total)[0]);
+    note.textContent = (Number.isFinite(total) ? total.toLocaleString("en-GB") : days.reduce((s, d) => s + (d.count || 0), 0).toLocaleString("en-GB")) + " public contributions in the last year.";
+  })
+  .catch(() => { note.innerHTML = 'Could not reach GitHub from this page. The live graph is on <a href="https://github.com/' + GH + '" rel="noopener">github.com/' + GH + '</a>.'; });
+}
+</script>
+</body>
+</html>
