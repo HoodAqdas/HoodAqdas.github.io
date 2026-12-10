@@ -49,6 +49,16 @@ main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
 h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:600;color:var(--g2)}
 .role{margin:0 0 18px;color:var(--ink);font-size:18px}
 .lede{max-width:66ch;margin:0 0 22px}
+.chips{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;max-width:720px;margin:0}
+.chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+.chip[hidden]{display:none}
+.chip:hover{border-color:var(--g);color:var(--g2)}
+.chip.main{border-color:var(--g);color:var(--g)}
+.chip.main:hover{color:var(--g2)}
+.chip.ok{background:#0e130f;border-color:var(--g2);color:var(--g2)}
+.chipnote{font-size:13px;color:var(--dim);margin:6px 0 0;min-height:1.6em;opacity:0;transition:opacity .2s}
+.chipnote.on{opacity:1}
+@media(max-width:760px){.chips{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .links{list-style:none;margin:0 0 8px;padding:0;max-width:620px;border-top:1px solid var(--line);font-size:15px}
 .links li{position:relative;display:grid;grid-template-columns:9ch minmax(0,1fr) auto;gap:16px;align-items:center;min-height:46px;padding:0 10px;border-bottom:1px solid var(--line);transition:background .15s}
 .links li[hidden]{display:none}
@@ -73,12 +83,13 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 <h1>Hood Aqdas</h1>
 <p class="role">Lead Data Engineer in Munich, Germany</p>
 <p class="lede">6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
-<ul class="links" aria-label="Contact and links">
-<li><span class="k">email</span><a href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">hoodaqdas@hotmail.com</a><button class="act" type="button" data-copy>copy</button></li>
-<li data-cv hidden><span class="k">cv</span><a href="cv/Hood_Aqdas_CV.pdf" download>Hood_Aqdas_CV.pdf</a><span class="act" aria-hidden="true">download</span></li>
-<li><span class="k">github</span><a href="https://github.com/HoodAqdas" rel="noopener">github.com/HoodAqdas</a><span class="act" aria-hidden="true">open</span></li>
-<li><span class="k">linkedin</span><a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">linkedin.com/in/hood-aqdas</a><span class="act" aria-hidden="true">open</span></li>
-</ul>
+<div class="chips" aria-label="Contact and links">
+<button class="chip main" type="button" data-mailcopy aria-label="Copy email address"><span class="dim">$</span> mail hood</button>
+<a class="chip" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden aria-label="Download CV (PDF)"><span class="dim">$</span> wget cv.pdf</a>
+<a class="chip" href="https://github.com/HoodAqdas" rel="noopener" aria-label="GitHub profile"><span class="dim">$</span> curl github</a>
+<a class="chip" href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener" aria-label="LinkedIn profile"><span class="dim">$</span> curl linkedin</a>
+</div>
+<p class="chipnote" id="chipnote" aria-live="polite"></p>
 </section>
 
 <style>
@@ -345,6 +356,18 @@ if (still) nodes[nodes.length - 1].classList.add("on"); else { run(); setInterva
 const CV = "cv/Hood_Aqdas_CV.pdf";
 let cvOk = false;
 fetch(CV, { method: "HEAD" }).then(r => { if (r.ok) { cvOk = true; document.querySelectorAll("[data-cv]").forEach(a => a.hidden = false); } }).catch(() => {});
+
+/* "mail hood" chip: copy the address, with a quiet confirmation */
+const chipnote = document.getElementById("chipnote");
+let chipT;
+document.querySelectorAll("[data-mailcopy]").forEach(b => b.addEventListener("click", async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(EMAIL); } catch (e) { ok = false; }
+  chipnote.textContent = ok ? "copied " + EMAIL : "copy it from here: " + EMAIL;
+  chipnote.classList.add("on"); b.classList.toggle("ok", ok);
+  clearTimeout(chipT);
+  chipT = setTimeout(() => { chipnote.classList.remove("on"); b.classList.remove("ok"); }, ok ? 2200 : 8000);
+}));
 
 /* copy email */
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
