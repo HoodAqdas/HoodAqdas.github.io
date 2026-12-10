@@ -51,6 +51,7 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 .lede{max-width:66ch;margin:0 0 22px}
 .acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 26px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--g);color:var(--g);text-decoration:none;font:inherit;background:none;cursor:pointer}
+.btn[hidden]{display:none}
 .btn:hover,.btn:focus-visible{background:var(--g);color:var(--bg)}
 .btn.main{background:var(--g);color:var(--bg);font-weight:600}
 .btn.main:hover{background:var(--g2);border-color:var(--g2)}
@@ -66,6 +67,7 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 <p class="lede">6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
 <div class="acts">
 <a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
+<a class="btn" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden>Download CV</a>
 <a class="btn" href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
 <span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
@@ -219,7 +221,7 @@ h2.h .ps{font-weight:400}
 </style>
 <section class="sec" id="experience" aria-label="Experience">
 <h2 class="h"><span class="ps">~$ </span>cat experience.log</h2>
-<div class="xp"><span class="when">2021-09 &ndash; now</span><div><h3>Lead Data Engineer, <a href="https://www.omegga.de" rel="noopener">Omegga</a> <span class="where">Munich</span></h3><p>First data engineer. Own the data platform end to end, write the architecture proposals, mentor engineers and data scientists, and work daily with ML, product, software and operations.</p></div></div>
+<div class="xp"><span class="when">2024-09 &ndash; now</span><div><h3>Lead Data Engineer, <a href="https://www.omegga.de" rel="noopener">Omegga</a> <span class="where">Munich</span></h3><p>First data engineer. Own the data platform end to end, write the architecture proposals, mentor engineers and data scientists, and work daily with ML, product, software and operations. Secured over $100,000 in cloud credits for Omegga in each of two consecutive years.</p></div></div>
 <div class="xp"><span class="when">2021-05 &ndash; 2024-08</span><div><h3>Data/AI Engineer, Proppy <span class="where">Brussels</span></h3><p>Managed a team of engineers and helped scale it from 5 to 25. Built Airflow pipelines on S3, Glue and Redshift, and put ML models into production as FastAPI services on GCP Cloud Run.</p></div></div>
 <div class="xp"><span class="when">2021-01 &ndash; 2021-05</span><div><h3>Data Engineer, <a href="https://www.curemd.com" rel="noopener">CureMD</a> <span class="where">Lahore</span></h3><p>MSSQL pipelines for a healthcare software product; Power BI and Tableau dashboards for teams across the company.</p></div></div>
 <div class="xp"><span class="when">2020-01 &ndash; 2021-01</span><div><h3>Research Assistant (ML), <a href="https://www.xavor.com" rel="noopener">Xavor</a> <span class="where">Lahore</span></h3><p>Led a team of 4 building activity recognition from sound and thermal sensors on a Raspberry Pi; it shipped in Xavor's robotics product.</p></div></div>
@@ -269,6 +271,7 @@ footer{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 8px;color:var(--
 <p>Email is the fastest way to reach me. I am based in Munich, on Central European Time.</p>
 <div class="acts">
 <a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
+<a class="btn" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden>Download CV</a>
 <span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
 <a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
 <a href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
@@ -332,6 +335,11 @@ const run = () => {
 };
 if (still) nodes[nodes.length - 1].classList.add("on"); else { run(); setInterval(run, 900); }
 
+/* CV: the buttons stay hidden until cv/Hood_Aqdas_CV.pdf exists in the repo */
+const CV = "cv/Hood_Aqdas_CV.pdf";
+let cvOk = false;
+fetch(CV, { method: "HEAD" }).then(r => { if (r.ok) { cvOk = true; document.querySelectorAll("[data-cv]").forEach(a => a.hidden = false); } }).catch(() => {});
+
 /* copy email */
 document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(EMAIL); b.textContent = "copied"; }
@@ -363,10 +371,10 @@ const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "
 const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: still ? "auto" : "smooth" }); };
 const mail = `<a href="mailto:${EMAIL}?subject=Hello%20Hood">${EMAIL}</a>`;
 const C = {
-  help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\ncerts       certifications\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
+  help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\ncerts       certifications\ncv          my CV\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
   whoami: () => "Hood Aqdas. Lead Data Engineer in Munich.\n6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows.",
   work: () => { go("work"); return "Opened work.md: platform from zero (with the pipeline diagram), Iceberg lakehouse, device ingestion, reprocessing."; },
-  experience: () => { go("experience"); return "Omegga 2021-now, Proppy 2021-2024, CureMD 2021, Xavor 2020."; },
+  experience: () => { go("experience"); return "Omegga 2024-now, Proppy 2021-2024, CureMD 2021, Xavor 2020."; },
   certs: () => { go("certifications"); return 'AWS Certified Solutions Architect, Associate (2024-2027). <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/dff20bb3f6134a838c704e52e1ac3dac" rel="noopener">verify</a>'; },
   stack: () => { go("stack"); return "Daily: Python, SQL, AWS, Terraform, Iceberg, Athena, Grafana."; },
   github: () => { go("github"); return `<a href="https://github.com/${GH}" rel="noopener">github.com/${GH}</a>`; },
@@ -377,7 +385,7 @@ const C = {
   ls: () => "contributions  work.md  experience.log  certifications.md  stack.txt  interests.txt  contact",
   date: () => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", dateStyle: "full", timeStyle: "short" }).format(new Date()) + " (Munich)",
   pwd: () => "/home/hood",
-  cv: () => { go("experience"); return "The full CV is available on request: " + mail; },
+  cv: () => cvOk ? '<a href="' + CV + '" download>Download my CV (PDF)</a>' : "The full CV is available on request: " + mail,
   "sudo hire hood": () => "Permission granted. Next step: " + mail,
   clear: () => { out.innerHTML = ""; return null; }
 };
