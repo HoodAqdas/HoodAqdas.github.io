@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hood Aqdas</title>
 <meta name="claude:search" content="Personal portfolio of a data engineer, styled as a black and green terminal. Visitors read selected work, experience and stack, type commands into a working prompt, see a GitHub contribution grid, browse his interests and email him with one button. Also called a developer portfolio, resume site or CLI-style homepage.">
-<meta name="description" content="Hood Aqdas, Lead Data Engineer in Munich. Data platforms on AWS: device-to-cloud ingestion, lakehouse on Apache Iceberg, pipelines, observability.">
-<meta property="og:title" content="Hood Aqdas, Lead Data Engineer">
+<meta name="description" content="Hood Aqdas, Data Engineer (Senior) in Munich. Data platforms on AWS: device-to-cloud ingestion, lakehouse on Apache Iceberg, pipelines, observability.">
+<meta property="og:title" content="Hood Aqdas, Data Engineer (Senior)">
 <meta property="og:description" content="Data platforms on AWS: device-to-cloud ingestion, Iceberg lakehouse, pipelines and observability. Munich, Germany.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0a0c0a">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0c0a'/%3E%3Ctext x='4' y='22' font-family='monospace' font-size='16' fill='%235fd38a'%3E%3E_%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="fonts/ibm-plex-mono-latin-400.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hood Aqdas","jobTitle":"Lead Data Engineer","address":{"@type":"PostalAddress","addressLocality":"Munich","addressCountry":"DE"},"email":"mailto:hoodaqdas@hotmail.com","sameAs":["https://github.com/HoodAqdas","https://www.linkedin.com/in/hood-aqdas/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hood Aqdas","jobTitle":"Data Engineer (Senior)","address":{"@type":"PostalAddress","addressLocality":"Munich","addressCountry":"DE"},"email":"mailto:hoodaqdas@hotmail.com","sameAs":["https://github.com/HoodAqdas","https://www.linkedin.com/in/hood-aqdas/"]}</script>
 <style>
 /* VOICE  work, plain and specific; a terminal session, not a poster
    IDEA   a shell you can actually use: sections are commands, nav is a tmux status line
@@ -80,7 +81,7 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 <section class="hero" aria-label="Introduction">
 <p class="cmd"><span class="ps">~$ </span><span class="c" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
 <h1>Hood Aqdas</h1>
-<p class="role">Lead Data Engineer in Munich, Germany</p>
+<p class="role">Data Engineer (Senior) in Munich, Germany</p>
 <p class="lede">6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
 <div class="chips" aria-label="Contact and links">
 <button class="chip" type="button" data-mailcopy aria-label="Copy email address"><span class="dim">$</span> mail hood</button>
@@ -154,6 +155,7 @@ h2.h .ps{font-weight:400}
 .proj li::before{content:"- ";color:var(--g)}
 .kv{font-size:14px;margin:0 0 2px;display:grid;grid-template-columns:7ch minmax(0,1fr);gap:12px}
 .kv span:first-child{color:var(--dim)}
+.kv span+span:not(.res){color:#8fb89c}
 .res{color:var(--g)}
 </style>
 <section class="sec" id="work" aria-label="Selected work">
@@ -238,7 +240,7 @@ h2.h .ps{font-weight:400}
 </style>
 <section class="sec" id="experience" aria-label="Experience">
 <h2 class="h"><span class="ps">~$ </span>cat experience.log</h2>
-<div class="xp"><span class="when">2024-09 &ndash; now</span><div><h3>Lead Data Engineer, <a href="https://www.omegga.de" rel="noopener">Omegga</a> <span class="where">Munich</span></h3><p>First data engineer. Own the data platform end to end, write the architecture proposals, mentor engineers and data scientists, and work daily with ML, product, software and operations. Secured over $100,000 in cloud credits for Omegga in each of two consecutive years.</p></div></div>
+<div class="xp"><span class="when">2024-09 &ndash; now</span><div><h3>Data Engineer (Senior), <a href="https://www.omegga.de" rel="noopener">Omegga</a> <span class="where">Munich</span></h3><p>First data engineer. Own the data platform end to end, write the architecture proposals, mentor engineers and data scientists, and work daily with ML, product, software and operations. Secured over $100,000 in cloud credits for Omegga in each of two consecutive years.</p></div></div>
 <div class="xp"><span class="when">2021-05 &ndash; 2024-08</span><div><h3>Data/AI Engineer, Proppy <span class="where">Brussels</span></h3><p>Managed a team of engineers and helped scale it from 5 to 25. Built Airflow pipelines on S3, Glue and Redshift, and put ML models into production as FastAPI services on GCP Cloud Run.</p></div></div>
 <div class="xp"><span class="when">2021-01 &ndash; 2021-05</span><div><h3>Data Engineer, <a href="https://www.curemd.com" rel="noopener">CureMD</a> <span class="where">Lahore</span></h3><p>MSSQL pipelines for a healthcare software product; Power BI and Tableau dashboards for teams across the company.</p></div></div>
 <div class="xp"><span class="when">2020-01 &ndash; 2021-01</span><div><h3>Research Assistant (ML), <a href="https://www.xavor.com" rel="noopener">Xavor</a> <span class="where">Lahore</span></h3><p>Led a team of 4 building activity recognition from sound and thermal sensors on a Raspberry Pi; it shipped in Xavor's robotics product.</p></div></div>
@@ -397,7 +399,7 @@ const go = id => { const el = document.getElementById(id); if (el) el.scrollInto
 const mail = `<a href="mailto:${EMAIL}?subject=Hello%20Hood">${EMAIL}</a>`;
 const C = {
   help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\ncerts       certifications\ncv          my CV\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
-  whoami: () => "Hood Aqdas. Lead Data Engineer in Munich.\n6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows.",
+  whoami: () => "Hood Aqdas. Data Engineer (Senior) in Munich.\n6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows.",
   work: () => { go("work"); return "Opened work.md: platform from zero (with the pipeline diagram), Iceberg lakehouse, device ingestion, reprocessing."; },
   experience: () => { go("experience"); return "Omegga 2024-now, Proppy 2021-2024, CureMD 2021, Xavor 2020."; },
   certs: () => { go("certifications"); return 'AWS Certified Solutions Architect, Associate (2024-2027). <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/dff20bb3f6134a838c704e52e1ac3dac" rel="noopener">verify</a>'; },
