@@ -53,8 +53,6 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 .chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
 .chip[hidden]{display:none}
 .chip:hover{border-color:var(--g);color:var(--g2)}
-.chip.main{border-color:var(--g);color:var(--g)}
-.chip.main:hover{color:var(--g2)}
 .chip.ok{background:#0e130f;border-color:var(--g2);color:var(--g2)}
 .chipnote{font-size:13px;color:var(--dim);margin:6px 0 0;min-height:1.6em;opacity:0;transition:opacity .2s}
 .chipnote.on{opacity:1}
@@ -84,7 +82,7 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 <p class="role">Lead Data Engineer in Munich, Germany</p>
 <p class="lede">6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
 <div class="chips" aria-label="Contact and links">
-<button class="chip main" type="button" data-mailcopy aria-label="Copy email address"><span class="dim">$</span> mail hood</button>
+<button class="chip" type="button" data-mailcopy aria-label="Copy email address"><span class="dim">$</span> mail hood</button>
 <a class="chip" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden aria-label="Download CV (PDF)"><span class="dim">$</span> wget cv.pdf</a>
 <a class="chip" href="https://github.com/HoodAqdas" rel="noopener" aria-label="GitHub profile"><span class="dim">$</span> open github</a>
 <a class="chip" href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener" aria-label="LinkedIn profile"><span class="dim">$</span> open linkedin</a>
@@ -270,12 +268,9 @@ h2.h .ps{font-weight:400}
 <section class="sec" id="interests" aria-label="Interests">
 <h2 class="h"><span class="ps">~$ </span>cat interests.txt</h2>
 <dl class="st">
-<dt>interested in</dt><dd>Robotics and aerospace</dd>
-<dt>love</dt><dd>Aviation</dd>
-<dt>keep up with</dt><dd>Geopolitics</dd>
-<dt>keen on</dt><dd>Architecture and history</dd>
+<dt>into</dt><dd>Robotics, aerospace and aviation</dd>
+<dt>keep up with</dt><dd>Geopolitics, history and architecture</dd>
 <dt>follow</dt><dd>Cricket, Formula 1 and football</dd>
-<dt>connoisseur of</dt><dd>Coffee</dd>
 </dl>
 </section>
 
@@ -407,7 +402,7 @@ const C = {
   certs: () => { go("certifications"); return 'AWS Certified Solutions Architect, Associate (2024-2027). <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/dff20bb3f6134a838c704e52e1ac3dac" rel="noopener">verify</a>'; },
   stack: () => { go("stack"); return "Daily: Python, SQL, AWS, Terraform, Iceberg, Athena, Grafana."; },
   github: () => { go("github"); return `<a href="https://github.com/${GH}" rel="noopener">github.com/${GH}</a>`; },
-  interests: () => { go("interests"); return "Robotics, aerospace, aviation, geopolitics, history, architecture.\nWatching: cricket, F1, football.\nCoffee connoisseur."; },
+  interests: () => { go("interests"); return "Into robotics, aerospace and aviation.\nKeep up with geopolitics, history and architecture.\nFollow cricket, Formula 1 and football."; },
   linkedin: () => '<a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">linkedin.com/in/hood-aqdas</a>',
   contact: () => { go("contact"); return "Email " + mail + "\nor find me on LinkedIn."; },
   email: () => "Write to " + mail,
