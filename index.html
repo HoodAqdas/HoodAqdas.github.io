@@ -82,7 +82,7 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 <p class="cmd"><span class="ps">~$ </span><span class="c" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
 <h1>Hood Aqdas</h1>
 <p class="role">Data Engineer (Senior) in Munich, Germany</p>
-<p class="lede">I've spent 6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. Now I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I joined Omegga as its first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
+<p class="lede">I work across data engineering, data platforms and AI engineering, from system design to dev workflows. At <a href="https://www.omegga.de" rel="noopener">Omegga</a> I build the data platform behind its in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I joined as the company's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
 <div class="chips" aria-label="Contact and links">
 <button class="chip" type="button" data-mailcopy aria-label="Copy email address"><span class="dim">$</span> mail hood</button>
 <a class="chip" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden aria-label="Download CV (PDF)"><span class="dim">$</span> wget cv.pdf</a>
@@ -397,7 +397,7 @@ const go = id => { const el = document.getElementById(id); if (el) el.scrollInto
 const mail = `<a href="mailto:${EMAIL}?subject=Hello%20Hood">${EMAIL}</a>`;
 const C = {
   help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\ncerts       certifications\ncv          my CV\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
-  whoami: () => "Hood Aqdas. Data Engineer (Senior) in Munich.\n6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows.",
+  whoami: () => "Hood Aqdas. Data Engineer (Senior) in Munich.\nData engineering, data platforms and AI engineering, from system design to dev workflows.",
   work: () => { go("work"); return "Opened work.md: platform from zero (with the pipeline diagram), Iceberg lakehouse, device ingestion, reprocessing."; },
   experience: () => { go("experience"); return "Omegga 2024-now, Proppy 2021-2024, CureMD 2021, Xavor 2020."; },
   certs: () => { go("certifications"); return 'AWS Certified Solutions Architect, Associate (2024-2027). <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/dff20bb3f6134a838c704e52e1ac3dac" rel="noopener">verify</a>'; },
