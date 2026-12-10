@@ -49,14 +49,22 @@ main{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
 h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:600;color:var(--g2)}
 .role{margin:0 0 18px;color:var(--ink);font-size:18px}
 .lede{max-width:66ch;margin:0 0 22px}
-.acts{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 26px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--g);color:var(--g);text-decoration:none;font:inherit;background:none;cursor:pointer}
-.btn[hidden]{display:none}
-.btn:hover,.btn:focus-visible{background:var(--g);color:var(--bg)}
-.btn.main{background:var(--g);color:var(--bg);font-weight:600}
-.btn.main:hover{background:var(--g2);border-color:var(--g2)}
-.mail{color:var(--dim);font-size:14px;display:inline-flex;gap:8px;align-items:center}
-.link{background:none;border:0;color:var(--g);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:44px}
+.links{list-style:none;margin:0 0 8px;padding:0;max-width:620px;border-top:1px solid var(--line);font-size:15px}
+.links li{position:relative;display:grid;grid-template-columns:9ch minmax(0,1fr) auto;gap:16px;align-items:center;min-height:46px;padding:0 10px;border-bottom:1px solid var(--line);transition:background .15s}
+.links li[hidden]{display:none}
+.links .k{color:var(--dim)}
+.links a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.links a::after{content:"";position:absolute;inset:0}
+.links a:focus-visible{outline:none}
+.links li:has(a:focus-visible){outline:2px solid var(--g);outline-offset:-2px}
+.links li:first-child a{color:var(--g);font-weight:500}
+.links .act{color:var(--dim);font-size:13px;transition:color .15s}
+.links button.act{position:relative;z-index:1;background:none;border:0;font:inherit;font-size:13px;color:var(--g);cursor:pointer;padding:12px 0 12px 14px;text-decoration:underline;text-underline-offset:3px}
+.links li:hover{background:#0e130f}
+.links li:hover a{color:var(--g2)}
+.links li:hover .act{color:var(--g)}
+.links button.act:hover{color:var(--g2)}
+@media(max-width:480px){.links li{grid-template-columns:8ch minmax(0,1fr) auto;gap:10px;padding:0 6px}.links{font-size:14px}.links span.act{display:none}}
 </style>
 <div class="top"><span>hood@munich: ~</span><span id="clock" aria-live="off">Munich</span></div>
 <main>
@@ -65,13 +73,12 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 <h1>Hood Aqdas</h1>
 <p class="role">Lead Data Engineer in Munich, Germany</p>
 <p class="lede">6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
-<div class="acts">
-<a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
-<a class="btn" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden>Download CV</a>
-<a class="btn" href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
-<a class="btn" href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
-<span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
-</div>
+<ul class="links" aria-label="Contact and links">
+<li><span class="k">email</span><a href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">hoodaqdas@hotmail.com</a><button class="act" type="button" data-copy>copy</button></li>
+<li data-cv hidden><span class="k">cv</span><a href="cv/Hood_Aqdas_CV.pdf" download>Hood_Aqdas_CV.pdf</a><span class="act" aria-hidden="true">download</span></li>
+<li><span class="k">github</span><a href="https://github.com/HoodAqdas" rel="noopener">github.com/HoodAqdas</a><span class="act" aria-hidden="true">open</span></li>
+<li><span class="k">linkedin</span><a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">linkedin.com/in/hood-aqdas</a><span class="act" aria-hidden="true">open</span></li>
+</ul>
 </section>
 
 <style>
@@ -269,13 +276,12 @@ footer{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 8px;color:var(--
 <section class="contact sec" id="contact" aria-label="Contact">
 <h2 class="h"><span class="ps">~$ </span>contact</h2>
 <p>Email is the fastest way to reach me. I am based in Munich, on Central European Time.</p>
-<div class="acts">
-<a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
-<a class="btn" href="cv/Hood_Aqdas_CV.pdf" download data-cv hidden>Download CV</a>
-<span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
-<a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
-<a href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
-</div>
+<ul class="links" aria-label="Contact and links">
+<li><span class="k">email</span><a href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">hoodaqdas@hotmail.com</a><button class="act" type="button" data-copy>copy</button></li>
+<li data-cv hidden><span class="k">cv</span><a href="cv/Hood_Aqdas_CV.pdf" download>Hood_Aqdas_CV.pdf</a><span class="act" aria-hidden="true">download</span></li>
+<li><span class="k">github</span><a href="https://github.com/HoodAqdas" rel="noopener">github.com/HoodAqdas</a><span class="act" aria-hidden="true">open</span></li>
+<li><span class="k">linkedin</span><a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">linkedin.com/in/hood-aqdas</a><span class="act" aria-hidden="true">open</span></li>
+</ul>
 </section>
 </main>
 <footer><span>Hood Aqdas, Munich</span><span><a href="https://github.com/HoodAqdas" rel="noopener">GitHub</a> &nbsp; <a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a></span></footer>
