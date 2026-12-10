@@ -56,10 +56,6 @@ h1{font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.02em;margin:
 .btn.main:hover{background:var(--g2);border-color:var(--g2)}
 .mail{color:var(--dim);font-size:14px;display:inline-flex;gap:8px;align-items:center}
 .link{background:none;border:0;color:var(--g);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;min-height:44px}
-dl.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 24px;margin:0 0 8px;font-size:15px}
-dl.facts dt{color:var(--dim)}
-dl.facts dd{margin:0}
-@media(max-width:520px){dl.facts{grid-template-columns:minmax(0,1fr);gap:0}dl.facts dd{margin-bottom:8px}}
 </style>
 <div class="top"><span>hood@munich: ~</span><span id="clock" aria-live="off">Munich</span></div>
 <main>
@@ -67,19 +63,13 @@ dl.facts dd{margin:0}
 <p class="cmd"><span class="ps">~$ </span><span class="c" id="typed">whoami</span><span class="caret" aria-hidden="true"></span></p>
 <h1>Hood Aqdas</h1>
 <p class="role">Lead Data Engineer in Munich, Germany</p>
-<p class="lede">I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
+<p class="lede">6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows. I build the data platform behind <a href="https://www.omegga.de" rel="noopener">Omegga</a>'s in-egg sexing system: spectral measurements leave machines inside hatcheries and end up as tables our ML, software and operations teams can trust. I was Omegga's first data engineer, so the infrastructure, pipelines and standards the team runs on today started with me.</p>
 <div class="acts">
 <a class="btn main" href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">Email me</a>
 <a class="btn" href="https://github.com/HoodAqdas" rel="noopener">GitHub</a>
 <a class="btn" href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">LinkedIn</a>
 <span class="mail">hoodaqdas@hotmail.com <button class="link" type="button" data-copy>copy</button></span>
 </div>
-<dl class="facts">
-<dt>experience</dt><dd>6+ years in data engineering, mostly on AWS</dd>
-<dt>now</dt><dd>Lead Data Engineer at Omegga, first data hire</dd>
-<dt>before</dt><dd>Managed engineers at Proppy and helped grow the team from 5 to 25</dd>
-<dt>certified</dt><dd>AWS Certified Solutions Architect (2024 to 2027)</dd>
-</dl>
 </section>
 
 <style>
@@ -236,6 +226,11 @@ h2.h .ps{font-weight:400}
 <div class="xp"><span class="when">2017 &ndash; 2021</span><div><h3>BS Computer Science, <a href="https://lhr.nu.edu.pk" rel="noopener">FAST NUCES</a> <span class="where">Lahore</span></h3></div></div>
 </section>
 
+<section class="sec" id="certifications" aria-label="Certifications">
+<h2 class="h"><span class="ps">~$ </span>cat certifications.md</h2>
+<div class="xp"><span class="when">2024-06 &ndash; 2027-06</span><div><h3>AWS Certified Solutions Architect &ndash; Associate <span class="where">Amazon Web Services</span></h3><p><a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/dff20bb3f6134a838c704e52e1ac3dac" rel="noopener">Verify on AWS Certification</a> <span class="dim">(ID dff20bb3f6134a838c704e52e1ac3dac)</span></p></div></div>
+</section>
+
 <style>
 .st{display:grid;grid-template-columns:16ch minmax(0,1fr);gap:6px 20px;margin:0;font-size:15px}
 .st dt{color:var(--dim)}
@@ -296,7 +291,7 @@ footer{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 8px;color:var(--
 </style>
 <div class="bar" role="navigation" aria-label="Sections">
 <span class="name">[hood]</span>
-<nav id="tabs"><a href="#github">github</a><a href="#work">work</a><a href="#experience">experience</a><a href="#stack">stack</a><a href="#interests">interests</a><a href="#contact">contact</a></nav>
+<nav id="tabs"><a href="#github">github</a><a href="#work">work</a><a href="#experience">experience</a><a href="#certifications">certs</a><a href="#stack">stack</a><a href="#interests">interests</a><a href="#contact">contact</a></nav>
 <div class="right"><a href="mailto:hoodaqdas@hotmail.com?subject=Hello%20Hood">email</a><span class="clk" id="clk2"></span></div>
 </div>
 
@@ -354,24 +349,25 @@ const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "
 const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: still ? "auto" : "smooth" }); };
 const mail = `<a href="mailto:${EMAIL}?subject=Hello%20Hood">${EMAIL}</a>`;
 const C = {
-  help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
-  whoami: () => "Hood Aqdas. Lead Data Engineer in Munich.\n6+ years building data platforms, mostly on AWS. First data engineer at Omegga.",
+  help: () => "whoami      who I am\nwork        selected work\nexperience  where I've worked\ncerts       certifications\nstack       tools I use\ninterests   what I do outside work\ngithub      contribution graph\ncontact     how to reach me\nls          list files\ndate        time in Munich\nclear       clear the screen",
+  whoami: () => "Hood Aqdas. Lead Data Engineer in Munich.\n6+ years in data engineering, data platforms and AI engineering, from system design to dev workflows.",
   work: () => { go("work"); return "Opened work.md: platform from zero (with the pipeline diagram), Iceberg lakehouse, device ingestion, reprocessing."; },
   experience: () => { go("experience"); return "Omegga 2021-now, Proppy 2021-2024, CureMD 2021, Xavor 2020."; },
+  certs: () => { go("certifications"); return 'AWS Certified Solutions Architect, Associate (2024-2027). <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/dff20bb3f6134a838c704e52e1ac3dac" rel="noopener">verify</a>'; },
   stack: () => { go("stack"); return "Daily: Python, SQL, AWS, Terraform, Iceberg, Athena, Grafana."; },
   github: () => { go("github"); return `<a href="https://github.com/${GH}" rel="noopener">github.com/${GH}</a>`; },
   interests: () => { go("interests"); return "Robotics, aerospace, aviation, geopolitics, history, architecture.\nWatching: cricket, F1, football."; },
   linkedin: () => '<a href="https://www.linkedin.com/in/hood-aqdas/" rel="noopener">linkedin.com/in/hood-aqdas</a>',
   contact: () => { go("contact"); return "Email " + mail + "\nor find me on LinkedIn."; },
   email: () => "Write to " + mail,
-  ls: () => "contributions  work.md  experience.log  stack.txt  interests.txt  contact",
+  ls: () => "contributions  work.md  experience.log  certifications.md  stack.txt  interests.txt  contact",
   date: () => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", dateStyle: "full", timeStyle: "short" }).format(new Date()) + " (Munich)",
   pwd: () => "/home/hood",
   cv: () => { go("experience"); return "The full CV is available on request: " + mail; },
   "sudo hire hood": () => "Permission granted. Next step: " + mail,
   clear: () => { out.innerHTML = ""; return null; }
 };
-const alias = { about: "whoami", projects: "work", skills: "stack", "cat work.md": "work", "cat experience.log": "experience", "cat stack.txt": "stack", "cat interests.txt": "interests", hobbies: "interests", mail: "email", hire: "sudo hire hood" };
+const alias = { about: "whoami", projects: "work", skills: "stack", "cat work.md": "work", "cat experience.log": "experience", "cat certifications.md": "certs", certifications: "certs", certification: "certs", "cat stack.txt": "stack", "cat interests.txt": "interests", hobbies: "interests", mail: "email", hire: "sudo hire hood" };
 const names = Object.keys(C);
 const hist = []; let hi = 0;
 const exec = raw => {
