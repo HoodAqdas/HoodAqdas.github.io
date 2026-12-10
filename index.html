@@ -278,16 +278,19 @@ footer{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 8px;color:var(--
 
 <style>
 .bar{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;align-items:stretch;justify-content:space-between;background:#0e130f;border-top:1px solid var(--line);font-size:14px;z-index:5}
-.bar nav{display:flex;overflow-x:auto;scrollbar-width:none}
+.bar nav{display:flex;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
 .bar nav::-webkit-scrollbar{display:none}
-.bar a{display:flex;align-items:center;padding:0 12px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.bar a{display:flex;flex:none;align-items:center;padding:0 12px;color:var(--dim);text-decoration:none;white-space:nowrap;scroll-snap-align:start}
 .bar a:hover{color:var(--g2)}
 .bar a.on{background:var(--g);color:var(--bg)}
 .bar .name{color:var(--g);padding:0 14px;display:flex;align-items:center;flex:none}
 .bar .right{display:flex;flex:none}
 .bar .right a{color:var(--g)}
 .bar .clk{display:flex;align-items:center;padding:0 14px;color:var(--dim)}
-@media(max-width:700px){.bar .clk,.bar .name{display:none}.bar a{padding:0 9px}}
+.bar nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.bar nav.end{-webkit-mask-image:none;mask-image:none}
+@media(max-width:900px){.bar .clk{display:none}}
+@media(max-width:700px){.bar{font-size:13px}.bar .clk,.bar .name{display:none}.bar a{padding:0 11px}.bar .right a{border-left:1px solid var(--line);padding:0 14px}}
 </style>
 <div class="bar" role="navigation" aria-label="Sections">
 <span class="name">[hood]</span>
@@ -336,10 +339,20 @@ document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click"
 }));
 
 /* status bar: mark the section on screen */
-const tabs = [...document.querySelectorAll("#tabs a")];
+const tabbar = document.getElementById("tabs");
+const tabs = [...tabbar.querySelectorAll("a")];
 const secObs = new IntersectionObserver(es => {
-  es.forEach(e => { if (e.isIntersecting) tabs.forEach(t => t.classList.toggle("on", t.getAttribute("href") === "#" + e.target.id)); });
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    tabs.forEach(t => {
+      const on = t.getAttribute("href") === "#" + e.target.id;
+      t.classList.toggle("on", on);
+      if (on && tabbar.scrollWidth > tabbar.clientWidth) tabbar.scrollTo({ left: t.offsetLeft - tabbar.offsetLeft - (tabbar.clientWidth - t.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
+    });
+  });
 }, { rootMargin: "-45% 0px -50% 0px" });
+const tabEnd = () => tabbar.classList.toggle("end", tabbar.scrollLeft + tabbar.clientWidth >= tabbar.scrollWidth - 2);
+tabbar.addEventListener("scroll", tabEnd, { passive: true }); addEventListener("resize", tabEnd); tabEnd();
 document.querySelectorAll("section.sec").forEach(s => secObs.observe(s));
 
 /* the shell */
